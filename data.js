@@ -1,0 +1,141 @@
+// Rodovi Pečenjevca — prema J. V. Jovanoviću (1977), poreklo.rs
+const CLANS = [
+  { rod: "Momirovi", prez: [], od: "Kriva Reka", kad: "kraj XVIII veka" },
+  { rod: "Rakićevi", prez: ["Rakić", "Cekić", "Vidanović"], od: "Kriva Reka", kad: "kraj XVIII veka" },
+  { rod: "Filipovi", prez: ["Filipović", "Stanković", "Cvetanović", "Zdravković", "Ivković"], od: "Kriva Reka" },
+  { rod: "Savićovi", prez: ["Petrović", "Trajković", "Tošić", "Zdravković"], od: "Kriva Reka" },
+  { rod: "Tolozanci", prez: ["Stefanović", "Spasić"], od: "Kriva Reka", kad: "kraj XVIII veka" },
+  { rod: "Živkovci", prez: ["Živković"], od: "Kriva Reka" },
+  { rod: "Mečini", prez: ["Stamenković"], od: "Kriva Reka" },
+  { rod: "Đukavci", prez: ["Stanimirović", "Mihajlović", "Stanković"], od: "Kriva Reka" },
+  { rod: "Kalivanci", prez: ["Cvetković", "Stefanović"], od: "Kriva Reka" },
+  { rod: "Vitkovci", prez: [], od: "Vitkovac kod Knjaževca" },
+  { rod: "Vačini", prez: ["Filipović"], od: "Lipovica", note: "Osnivač roda došao je kao siromah da se „ceni“ i ostao u selu." },
+  { rod: "Džemkini", prez: [], od: "Lipovica" },
+  { rod: "Šumanci", prez: [], od: "Šuman" },
+  { rod: "Ristini", prez: [], od: "Jajna" },
+  { rod: "Š'ćkalovi", prez: [], od: "Gornje Stopanje" },
+  { rod: "Žikinci – Stopanjci", prez: [], od: "Stopanje" },
+  { rod: "Pertaćani", prez: [], od: "Pertate" },
+  { rod: "Hlišini", prez: [], od: "„od preko puta Radana“" },
+  { rod: "Džamalovi", prez: ["Petković"], od: "Malošište" },
+  { rod: "Koralejci", prez: [], od: "Brestovac" },
+  { rod: "Bučinci", prez: [], od: "Bučinac kod Prokuplja" },
+  { rod: "Cvetanovi", prez: [], od: "Čekmin" },
+  { rod: "Čekminci", prez: [], od: "Čekmin" },
+  { rod: "Vergečovi", prez: ["Jovanović"], od: "Nakrivanj", note: "Osnivač roda Dušan Vergeč usinjen je kod Mičete Jockinog." },
+  { rod: "Dugejinci", prez: ["Živković", "Stanković", "Zdravković"], od: null, note: "Dugejinski soj — 1948. imao je 52 kuće i bio najveći rod u Pečenjevcu." },
+  { rod: "Barbešlije", prez: [], od: null },
+  { rod: "Krkuljci", prez: ["Cekić"], od: null },
+  { rod: "Šestalovi", prez: [], od: null },
+  { rod: "Cakići", prez: ["Cakić"], od: null },
+  { rod: "Prdinci (Prdi-buka)", prez: ["Dimitrijević", "Svetanović"], od: null },
+  { rod: "Ilijinci", prez: ["Cvetković", "Cekić", "Smiljković"], od: null },
+  { rod: "Džondini", prez: [], od: null },
+  { rod: "Ničkini", prez: [], od: null },
+  { rod: "Nešini", prez: ["Mitić", "Stefanović", "Smiljković", "Nikolić"], od: null },
+  { rod: "Janjini", prez: [], od: null },
+  { rod: "Perinci", prez: [], od: null, note: "Srodni sa Barbešlijama." },
+  { rod: "Palandžarci", prez: ["Stojanović", "Nikolić"], od: null },
+  { rod: "Četrnajkini (Ronjkini)", prez: [], od: null },
+  { rod: "Svitkini", prez: [], od: null },
+  { rod: "Lecini", prez: ["Đorđević", "Cvetanović", "Ristić"], od: null },
+  { rod: "Čilini", prez: ["Smiljković"], od: null },
+  { rod: "Kezini", prez: ["Jovanović"], od: null },
+  { rod: "Tolozanovi", prez: [], od: null },
+  { rod: "Komaričani", prez: ["Milenković", "Jović"], od: null, note: "Iz ovog roda je Mladen „Komar'c“." },
+  { rod: "Percunci", prez: ["Kitanović"], od: null },
+  { rod: "Čajini", prez: [], od: null },
+  { rod: "Maznikovi", prez: [], od: null },
+  { rod: "Šopkini", prez: ["Savić"], od: null },
+  { rod: "Brdarci (Brdarkini)", prez: ["Stanković"], od: null },
+  { rod: "Maskovci", prez: [], od: null },
+  { rod: "Jockini", prez: [], od: null },
+  { rod: "Kovandžici", prez: ["Pavlović"], od: null, izumrli: true, note: "Dobri vinogradari, imali najveći vinograd u selu, zasađen 1893. Izumrli po muškoj lozi." },
+  { rod: "Zekići", prez: ["Zekić"], od: null, romi: true, note: "Davno nastanjeni, bili su burgijaši." },
+  { rod: "Aguševići", prez: ["Agušević"], od: null, romi: true, note: "Erlije." },
+  { rod: "Alići", prez: ["Alić"], od: null, romi: true, note: "Erlije." },
+  { rod: "Ismailovići", prez: ["Ismailović"], od: "Vranjska Banja", romi: true },
+];
+
+const TOPONYMS = ["Vanos", "Medeno Gumno", "Tinjavica", "Rajčeva Bara", "Zeleni Vir", "Pod Rid", "Bele Glave", "Buljčin Dud", "Dugačka Valoga", "Sredolje", "Ženski Brod", "Česta", "Trševina", "Grvilica", "Tapan", "Dobroglavsko Jezero", "Zmijarničko Jezero", "Bankovo Jezero", "Ostrikovica", "Zmijarnik", "Vučja Rupa", "Srednje Bilo", "Crešnje", "Ševarište", "Šumata Padina", "Vučljak", "Laz", "Umište", "Drenovac", "Pašina Korija", "Ornice", "Cer", "Bela Glava", "Golemi Lug", "Kovanluk", "Pašina Vodenica", "Pašino Bostanište", "Beli Kamen", "Dževarka", "Klepalo", "Ničkino Koriče"];
+
+const LAND = [
+  { k: "Njive i bašte", v: 933, c: "#c99a3c" },
+  { k: "Šume", v: 187, c: "#2f4a3a" },
+  { k: "Neplodno", v: 87, c: "#a89f91" },
+  { k: "Pašnjaci", v: 82, c: "#7d9a5b" },
+  { k: "Vinogradi", v: 71, c: "#7a2e3a" },
+  { k: "Voćnjaci", v: 15, c: "#b5532f" },
+  { k: "Livade", v: 2, c: "#5f7f8c" },
+];
+
+const HOUSEHOLDS = [
+  { y: "1858", v: 80 }, { y: "1900", v: 114 }, { y: "1948", v: 317 },
+  { y: "1953", v: 385 }, { y: "1971", v: 505 }, { y: "2002", v: 526 },
+];
+
+const GALLERY = [
+  { f: "crkva-kupole", t: "Kupole crkve Svetog Ilije" },
+  { f: "centar", t: "Centar sela" },
+  { f: "brdo-reka", t: "Reka i brdo iznad sela" },
+  { f: "most", t: "Gvozdeni most na glavnom putu" },
+  { f: "zvonik", t: "Zvonik" },
+  { f: "ulica", t: "Glavna ulica, svakodnevica" },
+  { f: "posta-stara", t: "Stara pošta i banka" },
+  { f: "dom-kulture", t: "Dom kulture" },
+  { f: "cesma", t: "Česma sa krstom" },
+  { f: "traktor", t: "Leto u selu" },
+  { f: "crkva-freska", t: "Freska nad ulazom u crkvu" },
+  { f: "jablanica", t: "Reka Jablanica" },
+  { f: "skola", t: "Osnovna škola „Vuk Karadžić“" },
+  { f: "stanica", t: "Železnička stanica" },
+  { f: "mlin", t: "Mlin" },
+];
+const CREDITS = {"crkva": {"a": "Miljan Simonović", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Crkva_Svetog_Ilije,_Pe%C4%8Denjevce,_Leskovac_02.jpg"}, "crkva-freska": {"a": "Miljan Simonović", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Crkva_Svetog_Ilije,_Pe%C4%8Denjevce,_Leskovac_15.JPG"}, "crkva-kupole": {"a": "Miljan Simonović", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Crkva_Svetog_Ilije,_Pe%C4%8Denjevce,_Leskovac_14.JPG"}, "zvonik": {"a": "Miljan Simonović", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Crkva_Svetog_Ilije,_Pe%C4%8Denjevce,_Leskovac_13.JPG"}, "dom-kulture": {"a": "Miljan Simonović", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Dom_kulture,_Pe%C4%8Denjevce,_Leskovac_01.jpg"}, "jablanica": {"a": "Zelenca", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Most_na_Jablanici.JPG"}, "brdo-reka": {"a": "Miljan Simonović", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Pe%C4%8Denjevce,_Leskovac_12.JPG"}, "most": {"a": "Gagarinone", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Main_street_bridge_at_village_of_Pecenjevce_(Pe%C4%8Denjevce)_in_Serbia_2010-06-28_-_panoramio_(3).jpg"}, "centar": {"a": "Gagarinone", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Daily_life_at_village_of_Pecenjevce_(Pe%C4%8Denjevce)_in_Serbia_2010-06-24_-_panoramio.jpg"}, "centar-park": {"a": "Gagarinone", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Main_street_and_daily_life_at_village_of_Pecenjevce_(Pe%C4%8Denjevce)_in_Serbia_2010-06-30_-_panoramio.jpg"}, "skola": {"a": "Miljan Simonović", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:O%C5%A0_%22Vuk_Karad%C5%BEi%C4%87%22,_Pe%C4%8Denjevce,_Leskovac_09.JPG"}, "mlin": {"a": "Zelenca", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mlin.JPG"}, "posta-stara": {"a": "Gagarinone", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Old_postal_and_bank_office_at_village_of_Pecenjevce_(Pe%C4%8Denjevce)_in_Serbia_2010-06-24_-_panoramio.jpg"}, "stanica": {"a": "Dodx992", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Pe%C4%8Denjevce_railway_station.jpg"}, "toma": {"a": "Miljan Simonović", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Spomenik_Tomi_Zdravkovi%C4%87u,_Pe%C4%8Denjevce,_Leskovac_08.JPG"}, "cesma": {"a": "Miljan Simonović", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Pe%C4%8Denjevce,_Leskovac_30.JPG"}, "ulica": {"a": "Gagarinone", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Main_street_and_daily_life_at_village_of_Pecenjevce_(Pe%C4%8Denjevce)_in_Serbia_2010-06-24_-_panoramio_(1).jpg"}, "traktor": {"a": "Gagarinone", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Main_street_and_daily_life_at_village_of_Pecenjevce_(Pe%C4%8Denjevce)_in_Serbia_2010-06-28_-_panoramio.jpg"}, "toma-portret": {"a": "Nepoznat autor (Muzej Aleksinac)", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:Toma_Zdravkovi%C4%87.jpg"}, "novica-portret": {"a": "RTS Najlepše narodne pesme - Zvanični kanal", "l": "CC BY 3.0", "u": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%B8%D1%86%D0%B0_%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%BA%D0%BE%D0%B2%D0%B8%D1%9B_2018.png"}};
+
+const SIGHTS = [
+  { tab: "Crkva", title: "Crkva Svetog Ilije", chips: ["12 skrivenih kubeta", "22 × 12 m", "Zidovi 1,25 m", "Pod Vanosom"],
+    imgs: ["crkva", "crkva-kupole", "crkva-freska", "zvonik"],
+    desc: "Veliki pravoslavni hram sa neobičnim unutrašnjim rešenjem: tavanicu čini dvanaest kubeta koja se spolja ne primećuju." },
+  { tab: "Dom kulture", title: "Dom kulture", chips: ["Bioskopska sala", "Pozorište", "Biblioteka", "Programi za decu"],
+    imgs: ["dom-kulture", "centar-park"],
+    desc: "Bioskopsko-pozorišna sala i biblioteka. Danas organizuje kulturne i likovne programe za decu i mlade." },
+  { tab: "Škola", title: "OŠ „Vuk Karadžić“", chips: ["Osmogodišnja", "Prva škola 1878.", "Bista Vuka Karadžića"],
+    imgs: ["skola"],
+    desc: "Osmogodišnja škola, naslednica prve muške škole otvorene odmah po oslobođenju od Turaka, 1878. godine." },
+  { tab: "Stanica", title: "Železnička stanica", chips: ["Magistralna pruga", "Niš – Leskovac – Vranje", "Putnička i robna"],
+    imgs: ["stanica"],
+    desc: "Na transbalkanskoj pruzi. Stanica povezuje selo putničkim i robnim saobraćajem sa celom zemljom." },
+  { tab: "Reka", title: "Jablanica i Šaranica", chips: ["Dve reke", "Gvozdeni most", "Mlin", "Zeleni Vir"],
+    imgs: ["jablanica", "most", "brdo-reka", "mlin"],
+    desc: "Jablanica teče donjim delom sela, Šaranica gornjim. Nekada vodenice na reci, danas električni mlin." },
+];
+
+const FACTS = [
+  ["16251", "Poštanski broj"], ["XI vek", "Prvo naselje na Zelenom Viru"], ["1.377 ha", "Atar sela"],
+  ["526", "Domaćinstava"], ["19", "Naselja opštine do 1956."], ["1878.", "Prva muška škola"],
+  ["016", "Pozivni broj"], ["71 ha", "Vinograda"], ["12", "Kubeta crkve Sv. Ilije"], ["LE", "Registarska oznaka"],
+];
+
+const TIMELINE = [
+  { y: "XI vek", t: "Selište i Zeleni Vir", d: "Nastaje prvo naselje. Dolina rečice čuva praistorijska i antička nalazišta.", img: "img/brdo-reka" },
+  { y: "Srednji vek", t: "Manastir na Beloj Glavi", d: "Na brdu iznad sela stajala je crkva Svete Marije.", img: "img/crkva-freska" },
+  { y: "kraj XV v.", t: "Selo zapustelo", d: "Pod Turcima se naselje seli na mesto današnje Gornje mahale.", img: "img/zvonik" },
+  { y: "kraj XVIII v.", t: "Doseljenici iz Krive Reke", d: "Momirovi, Rakićevi, Tolozanci i drugi rodovi koji i danas čine selo.", img: "img/ulica" },
+  { y: "1836.", t: "Han na karavanskom putu", d: "Francuski putopisac Ami Bue beleži han u Pečenjevcu.", img: "img/posta-stara" },
+  { y: "1839.", t: "Čitluk Pašagića", d: "Midhat-pašin drum povlači selo ka novoj saobraćajnici.", img: "img/centar" },
+  { y: "1858.", t: "80 domaćinstava", d: "Nemački putopisac fon Han beleži osamdeset kuća.", img: "img/traktor" },
+  { y: "1878.", t: "Prva muška škola", d: "Odmah po oslobođenju otvara se prva škola.", img: "img/skola" },
+  { y: "1893.", t: "Najveći vinograd", d: "Rod Kovandžića sadi najveći vinograd u selu.", img: "ai/vinogradi" },
+  { y: "do 1956.", t: "Sedište opštine", d: "Opština Pečenjevce obuhvata 19 naselja.", img: "img/dom-kulture" },
+  { y: "2022.", t: "Danas", d: "1.203 stanovnika, Krompirijada i dom kulture pun dece.", img: "img/centar-park" },
+];
+
+const STORIES = [
+  { lbl: "Krompir", t: "Krompir tražen sve do Beograda.", d: "Pečenjevčani su poznati proizvođači krompira. Nekada su ga izvozili vagonima.", img: "ai/krompir", ai: true },
+  { lbl: "Krompirijada", t: "Selo slavi svoj krompir.", d: "Svake godine manifestacija okuplja proizvođače, meštane i goste iz celog kraja.", img: "ai/krompirijada", ai: true },
+  { lbl: "Vinova loza", t: "Sedamdeset hektara vinograda.", d: "Loza se gaji na prostranim parcelama na brdima oko sela.", img: "ai/vinogradi", ai: true },
+  { lbl: "Reka", t: "Dve reke, jedno selo.", d: "Jablanica i Šaranica daju vodu njivama i ime potesima: Zeleni Vir, Ženski Brod.", img: "ai/reka", ai: true },
+  { lbl: "Zanati", t: "Kafedžije, kiridžije, zanatlije.", d: "Još od turskog doba. Vozili su robu do Soluna i Vidina, a danas tu radi prehrambeno preduzeće „Radan“.", img: "img/mlin" },
+];

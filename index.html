@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pečenjevce — selo na Jablanici</title>
+<meta name="description" content="Pečenjevce, selo u Brestovačkom proširenju, 12 km severno od Leskovca. Istorija, legende o imenu, rodovi i prezimena, crkva Svetog Ilije, krompir i Krompirijada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announce" id="announce">
+  <p><i class="dot"></i> Krompirijada se održava svake godine</p>
+  <a href="#privreda">Saznaj više</a>
+  <button class="announce-x" aria-label="Zatvori obaveštenje">×</button>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <a href="#top" class="logo">PEČENJEVCE<span>.</span></a>
+  <div class="header-r">
+    <button class="script-toggle" id="scriptToggle" aria-label="Promeni pismo"><span data-s="lat" class="on">Lat</span><span data-s="cyr">Ћир</span></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Meni" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Fullscreen menu -->
+<nav class="menu" id="menu" aria-hidden="true">
+  <ul>
+    <li><a href="#znamenitosti"><span>01</span>Znamenitosti</a></li>
+    <li><a href="#ime"><span>02</span>Poreklo imena</a></li>
+    <li><a href="#istorija"><span>03</span>Istorija</a></li>
+    <li><a href="#galerija"><span>04</span>Galerija</a></li>
+    <li><a href="#privreda"><span>05</span>Privreda</a></li>
+    <li><a href="#rodovi"><span>06</span>Rodovi i prezimena</a></li>
+    <li><a href="#kontakt"><span>07</span>Kako doći</a></li>
+  </ul>
+  <p class="menu-foot">Pečenjevce · 16251 · Grad Leskovac</p>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-media">
+    <img class="hero-video" src="assets/ai/hero.jpg" alt="Pogled iz vazduha na selo u dolini reke">
+  </div>
+  <div class="hero-inner">
+    <h1 class="hero-title split">Pečenjevce</h1>
+    <p class="hero-sub">Selo koje živi između dve reke.</p>
+    <a href="#znamenitosti" class="pill pill-white">Upoznaj selo</a>
+  </div>
+  <ul class="hero-bar">
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="5"/><path d="M6 27c1.5-5 5.5-8 10-8s8.5 3 10 8"/></svg>
+      <div><b><span class="count" data-to="1203">1.203</span> stanovnika</b><span>Popis 2022.</span></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25 12 11l6 8 4-5 7 11Z"/></svg>
+      <div><b>215 m nadmorske visine</b><span>Brestovačko proširenje</span></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="17" rx="10" ry="8"/><circle cx="12" cy="15" r="1"/><circle cx="19" cy="19" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+      <div><b>Zemlja krompira</b><span>Krompirijada svake godine</span></div>
+    </li>
+  </ul>
+</section>
+
+<!-- ZNAMENITOSTI — segmented tabs + chips + carousel -->
+<section class="sights" id="znamenitosti">
+  <div class="seg-wrap"><div class="seg" id="sightTabs" role="tablist"></div></div>
+  <h2 class="title-xl" id="sightTitle">Crkva Svetog Ilije</h2>
+  <ul class="chips" id="sightChips"></ul>
+  <div class="stage">
+    <div class="stage-track" id="sightTrack"></div>
+    <div class="stage-ui">
+      <div class="arrows">
+        <button class="arrow" id="sightPrev" aria-label="Prethodna slika"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arrow" id="sightNext" aria-label="Sledeća slika"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <button class="pill pill-black" id="sightMore">Pogledaj</button>
+    </div>
+  </div>
+  <p class="sight-desc" id="sightDesc"></p>
+</section>
+
+<!-- Strip -->
+<div class="strip"><p>Pečenjevce je posle Pukovca najveće selo Leskovačkog polja.</p><a href="#istorija">Istorija sela <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a></div>
+
+<!-- Facts marquee (like press cards) -->
+<section class="marquee" aria-label="Brze činjenice">
+  <div class="marquee-track" id="marquee"></div>
+</section>
+
+<!-- Scroll-filled statement -->
+<section class="statement">
+  <p class="fill-text" id="fillText">Hiljadu godina na istom mestu, između Jablanice i Šaranice, u zemlji krompira, vinove loze i pesme.</p>
+</section>
+
+<!-- Expanding image — legends of the name -->
+<section class="expand" id="ime">
+  <div class="expand-pin">
+    <div class="expand-frame" id="expandFrame">
+      <img src="assets/ai/pecenezi.jpg" alt="Ilustracija pečeneških konjanika u dolini reke">
+      <div class="expand-shade" id="expandShade"></div>
+      <span class="ai-badge">AI ilustracija</span>
+      <div class="expand-content" id="expandContent">
+        <p class="eyebrow-sm">Poreklo imena</p>
+        <h2 class="title-lg">Odakle ime Pečenjevce?</h2>
+        <div class="legend-icons" role="tablist">
+          <button class="lg-ic on" data-i="0" role="tab">
+            <span><svg viewBox="0 0 32 32"><path d="M8 20h16M10 20c0-5 3-9 6-9s6 4 6 9M16 11V8M6 24h20"/></svg></span>Banovo<br>pečenje
+          </button>
+          <button class="lg-ic" data-i="1" role="tab">
+            <span><svg viewBox="0 0 32 32"><path d="M16 27c-5 0-8-3-8-8 0-4 3-6 4-10 2 2 3 4 3 6 1-1 2-3 2-6 4 3 7 7 7 10 0 5-3 8-8 8Z"/></svg></span>Spaljeno<br>selo
+          </button>
+          <button class="lg-ic" data-i="2" role="tab">
+            <span><svg viewBox="0 0 32 32"><path d="M6 24c3-1 4-4 6-7l4 2 5-6 5 3M9 13l3-6 3 5M22 9l3 3"/></svg></span>Pečenezi<br>XI vek
+          </button>
+        </div>
+        <p class="legend-text" id="legendText"></p>
+        <span class="pill pill-white pill-static" id="legendTag">Istorijski najverovatnije: Pečenezi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Horizontal timeline -->
+<section class="hist" id="istorija">
+  <div class="hist-pin">
+    <div class="hist-head">
+      <h2 class="title-lg">Hiljadu godina istorije</h2>
+      <p class="hist-count"><span id="histNow">01</span> / <span id="histAll">11</span></p>
+    </div>
+    <ol class="hist-track" id="histTrack"></ol>
+    <div class="hist-progress"><i id="histFill"></i></div>
+  </div>
+</section>
+
+<!-- Parallax collage + flip counter -->
+<section class="collage" id="galerija">
+  <div class="collage-grid" id="collage"></div>
+  <div class="counter-wrap">
+    <div class="flip" id="flip" aria-label="1377"></div>
+    <p>Hektara zemlje u ataru sela</p>
+  </div>
+  <div class="land">
+    <div class="land-bar" id="landBar"></div>
+    <ul class="land-legend" id="landLegend"></ul>
+  </div>
+</section>
+
+<!-- Stories — fullscreen with progress -->
+<section class="stories" id="privreda">
+  <div class="stories-slides" id="stories"></div>
+  <div class="stories-ui">
+    <h2 class="stories-title" id="storyTitle"></h2>
+    <p class="stories-text" id="storyText"></p>
+    <div class="stories-bars" id="storyBars"></div>
+    <p class="stories-label" id="storyLabel"></p>
+  </div>
+</section>
+
+<!-- Rodovi -->
+<section class="clans" id="rodovi">
+  <div class="clans-head">
+    <h2 class="title-xl">Rodovi i poreklo prezimena</h2>
+    <p class="sub">Većina rodova doselila se iz Krive Reke krajem XVIII veka. Upiši prezime i saznaj kom rodu pripada.</p>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="clanSearch" type="search" placeholder="Npr. Zdravković, Stanković, Cekić…" autocomplete="off">
+    </label>
+    <div class="seg seg-scroll" id="clanFilters" role="tablist"></div>
+    <p class="clan-count" id="clanCount"></p>
+  </div>
+  <div class="clan-grid" id="clanGrid"></div>
+
+  <div class="clans-extra">
+    <div class="panel">
+      <h3 class="title-md">Odakle su došli</h3>
+      <ul class="origin-bars" id="originBars"></ul>
+    </div>
+    <div class="panel">
+      <h3 class="title-md">Nazivi potesa</h3>
+      <ul class="chips chips-left" id="topoCloud"></ul>
+    </div>
+  </div>
+  <p class="src">Izvor: J. V. Jovanović, „Leskovačko polje i Babička gora“ (1977), priredio Milodan za <a href="https://www.poreklo.rs/2017/03/19/poreklo-prezimena-selo-pecenjevce-leskovac/" target="_blank" rel="noopener">poreklo.rs</a></p>
+</section>
+
+<!-- Poznati — article cards -->
+<section class="people" id="poznati">
+  <h2 class="title-xl">Selo koje je dalo pesmu</h2>
+  <div class="people-grid">
+    <article class="post">
+      <div class="post-img portrait"><img src="assets/img/toma-portret.jpg" alt="Toma Zdravković" loading="lazy"></div>
+      <h3>Toma Zdravković</h3>
+      <p class="post-meta">1938 – 1991</p>
+      <p>Pevač narodne muzike, kompozitor i pesnik. Jedan od najvoljenijih izvođača na prostoru bivše Jugoslavije. U centru sela podignut mu je spomenik.</p>
+    </article>
+    <article class="post">
+      <div class="post-img portrait"><img src="assets/img/novica-portret.jpg" alt="Novica Zdravković" loading="lazy"></div>
+      <h3>Novica Zdravković</h3>
+      <p class="post-meta">rođen 1947.</p>
+      <p>Pevač narodne muzike, Tomin mlađi brat. Prezime Zdravković u selu nose tri roda: Filipovi, Savićovi i Dugejinci.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Kako doći -->
+<section class="visit" id="kontakt">
+  <div class="visit-grid">
+    <div>
+      <h2 class="title-lg">Kako doći</h2>
+      <ul class="route">
+        <li><b>Automobilom</b><span>12 km od Leskovca, oko 30 km od Niša, putem Niš – Leskovac.</span></li>
+        <li><b>Vozom</b><span>Stanica Pečenjevce na pruzi Niš – Leskovac – Vranje.</span></li>
+        <li><b>Brojevi</b><span>Poštanski 16251 · Pozivni 016 · Oznaka LE</span></li>
+      </ul>
+    </div>
+    <div class="map">
+      <iframe title="Mapa Pečenjevca" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=21.875%2C43.080%2C21.958%2C43.120&amp;layer=mapnik&amp;marker=43.1003%2C21.9167"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="foot-top">
+    <div class="foot-intro">
+      <p class="foot-lead">Selo na Jablanici i Šaranici, dvanaest kilometara severno od Leskovca.</p>
+      <p class="foot-addr">16251 Pečenjevce<br>Grad Leskovac · Jablanički okrug</p>
+    </div>
+    <nav class="foot-cols" aria-label="Futer">
+      <div>
+        <h4>Selo</h4>
+        <a href="#znamenitosti">Znamenitosti</a>
+        <a href="#ime">Poreklo imena</a>
+        <a href="#istorija">Istorija</a>
+        <a href="#galerija">Galerija</a>
+      </div>
+      <div>
+        <h4>Ljudi</h4>
+        <a href="#privreda">Privreda</a>
+        <a href="#rodovi">Rodovi i prezimena</a>
+        <a href="#poznati">Poznati meštani</a>
+        <a href="#kontakt">Kako doći</a>
+      </div>
+      <div>
+        <h4>Izvori</h4>
+        <a href="https://sh.wikipedia.org/wiki/Pe%C4%8Denjevce" target="_blank" rel="noopener">Wikipedia <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a href="https://www.poreklo.rs/2017/03/19/poreklo-prezimena-selo-pecenjevce-leskovac/" target="_blank" rel="noopener">Poreklo.rs <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a href="https://commons.wikimedia.org/w/index.php?search=Pe%C4%8Denjevce&amp;ns6=1" target="_blank" rel="noopener">Wikimedia Commons <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </nav>
+  </div>
+
+  <details class="foot-credits">
+    <summary>Autori fotografija <span id="creditCount"></span><i>+</i></summary>
+    <div class="credits">
+      <p>Tekst: Wikipedia, poreklo.rs, J. V. Jovanović „Leskovačko polje i Babička gora“. Vizuali označeni sa „AI“ su privremeni.</p>
+      <ul id="credits"></ul>
+    </div>
+  </details>
+
+  <div class="foot-mark" aria-hidden="true"><span class="foot-word">PEČENJEVCE</span><span class="foot-dot">.</span></div>
+
+  <div class="foot-bar">
+    <p>© <span id="year">2026</span> Pečenjevce</p>
+    <a href="#top" class="to-top">Nazad na vrh <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Zatvori">×</button>
+  <button class="lb-prev" aria-label="Prethodna">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Sledeća">›</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
