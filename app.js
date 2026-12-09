@@ -432,7 +432,7 @@
   }
 
   /* ================= Credits ================= */
-  $("#credits").innerHTML = Object.entries(CREDITS).map(([k, c]) => `<li><a href="${c.u}" target="_blank" rel="noopener">${k}</a> — ${c.a}, ${c.l}</li>`).join("");
+  $("#credits").innerHTML = Object.entries(CREDITS).map(([k, c]) => `<li>${c.u ? `<a href="${c.u}" target="_blank" rel="noopener">${k}</a>` : k} — ${c.a}, ${c.l}</li>`).join("");
 
   if (script === "cyr") setScript("cyr");
   addEventListener("load", () => hasGsap && ScrollTrigger.refresh());

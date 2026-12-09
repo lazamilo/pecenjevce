@@ -19,7 +19,7 @@ Na sajtu su označene bedžom „AI vizual“. Zameniti pravim fotografijama ist
 
 | Fajl | Gde se koristi | Šta slikati |
 |---|---|---|
-| `assets/ai/hero.jpg`, `assets/ai/hero.mp4` | (više se ne koriste — hero je sada prava dron fotografija `assets/img/hero-dron.jpg`, upscale na 4K) | — |
+| `assets/ai/hero.jpg`, `assets/ai/hero.mp4` | (više se ne koriste — hero je sada prolećna dron fotografija `assets/img/hero-prolece.jpg` (Foto Nine, uz dozvolu autora; upscale na 4K, vodeni žig uklonjen); `hero-dron.jpg` je prethodna zimska verzija) | — |
 | `assets/ai/krompirijada.jpg` | Privreda — Krompirijada | Atmosfera sa Krompirijade |
 | `assets/ai/krompir.jpg` | Privreda — Krompir | Krompir iz njive, vađenje |
 | `assets/ai/vinogradi.jpg` | Privreda — Vinova loza | Vinogradi oko sela |
