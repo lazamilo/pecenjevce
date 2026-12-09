@@ -149,10 +149,30 @@
       ind.style.width = b.offsetWidth + "px"; ind.style.transform = `translateX(${b.offsetLeft}px)`;
       $$("button", box).forEach((x, k) => x.setAttribute("aria-selected", k === i));
     };
-    box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; move(+b.dataset.i); onPick(+b.dataset.i); });
-    addEventListener("resize", () => move(+($('[aria-selected="true"]', box)?.dataset.i || 0)));
-    document.fonts?.ready.then(() => move(start));
-    requestAnimationFrame(() => move(start));
+    // Edge fades show there are more tabs when the control is wider than the screen
+    const edges = () => {
+      const max = box.scrollWidth - box.clientWidth;
+      box.classList.toggle("more-l", box.scrollLeft > 4);
+      box.classList.toggle("more-r", max > 4 && box.scrollLeft < max - 4);
+    };
+    box.addEventListener("scroll", edges, { passive: true });
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      move(+b.dataset.i); onPick(+b.dataset.i);
+      box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+    });
+    addEventListener("resize", () => { move(+($('[aria-selected="true"]', box)?.dataset.i || 0)); edges(); });
+    document.fonts?.ready.then(() => { move(start); edges(); });
+    requestAnimationFrame(() => { move(start); edges(); });
+    // One-time "peek": nudge the strip so people notice it scrolls
+    if (!reduce) {
+      const io = new IntersectionObserver(es => es.forEach(en => {
+        if (!en.isIntersecting) return; io.disconnect();
+        if (box.scrollWidth - box.clientWidth < 4) return;
+        setTimeout(() => { box.scrollTo({ left: 60, behavior: "smooth" }); setTimeout(() => box.scrollTo({ left: 0, behavior: "smooth" }), 650); }, 400);
+      }), { threshold: 0.9 });
+      io.observe(box);
+    }
     return move;
   };
 
