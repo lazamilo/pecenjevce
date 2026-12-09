@@ -362,23 +362,41 @@
   const input = $("#clanSearch");
   const plural = n => (n % 10 === 1 && n % 100 !== 11) ? "rod" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "roda" : "rodova";
   const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  // On small screens show only the first few clans until "Prikaži sve" is pressed
+  const smallMQ = matchMedia("(max-width: 900px)");
+  const CLAN_PREVIEW = 6;
+  let clansOpen = false;
+  const moreBtn = $("#clanMore");
   const renderClans = () => {
     const q = norm(input.value.trim());
     const list = CLANS.filter(FILTERS[fI].f).filter(c => !q || norm(c.rod).includes(q) || c.prez.some(p => norm(p).includes(q)) || (c.od && norm(c.od).includes(q)));
+    const limited = smallMQ.matches && !clansOpen && list.length > CLAN_PREVIEW;
+    const shown = limited ? list.slice(0, CLAN_PREVIEW) : list;
     const grid = $("#clanGrid");
+    grid.classList.toggle("limited", limited);
     grid.innerHTML = !list.length
       ? `<div class="clan-empty">Nema roda sa tim prezimenom u zapisu iz 1977.</div>`
-      : list.map((c, i) => {
+      : shown.map((c, i) => {
           const prez = c.prez.map(p => q && norm(p).includes(q) ? `<mark>${p}</mark>` : `<span>${p}</span>`).join("");
           const from = c.od ? `Iz: <b>${c.od}</b>${c.kad ? " · " + c.kad : ""}` : c.izumrli ? "Izumrli rod" : c.romi ? "Romski rod" : "Nepoznatog porekla";
           const hit = q && c.prez.some(p => norm(p).includes(q));
           return `<article class="clan${hit ? " hit" : ""}" style="animation-delay:${Math.min(i, 16) * 22}ms"><h4>${c.rod}</h4><p class="from">${from}</p>${prez ? `<div class="prez">${prez}</div>` : ""}${c.note ? `<p class="cnote">${c.note}</p>` : ""}</article>`;
         }).join("");
     $("#clanCount").innerHTML = q ? `${list.length} ${plural(list.length)} za „<span class="no-tr">${esc(input.value.trim())}</span>“` : `${list.length} ${plural(list.length)}`;
-    if (script === "cyr") { translit(grid); translit($("#clanCount")); }
+    const needBtn = smallMQ.matches && list.length > CLAN_PREVIEW;
+    moreBtn.hidden = !needBtn;
+    moreBtn.textContent = clansOpen ? "Prikaži manje" : `Prikaži sve (${list.length})`;
+    moreBtn.setAttribute("aria-expanded", clansOpen);
+    if (script === "cyr") { translit(grid); translit($("#clanCount")); translit(moreBtn); }
     hasGsap && ScrollTrigger.refresh();
   };
-  makeSeg($("#clanFilters"), FILTERS.map(f => f.t), i => { fI = i; renderClans(); });
+  moreBtn.addEventListener("click", () => {
+    const closing = clansOpen;
+    clansOpen = !clansOpen; renderClans();
+    if (closing) { const top = $("#rodovi").getBoundingClientRect().top + scrollY; lenis ? lenis.scrollTo(top, { duration: 1 }) : window.scrollTo(0, top); }
+  });
+  smallMQ.addEventListener("change", renderClans);
+  makeSeg($("#clanFilters"), FILTERS.map(f => f.t), i => { fI = i; clansOpen = false; renderClans(); });
   input.addEventListener("input", renderClans);
   renderClans();
 
