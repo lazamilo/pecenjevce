@@ -353,8 +353,8 @@
   const FILTERS = [
     { t: "Svi", f: () => true },
     { t: "Kriva Reka", f: c => c.od === "Kriva Reka" },
-    { t: "Druga mesta", f: c => c.od && c.od !== "Kriva Reka" && !c.romi },
-    { t: "Nepoznato", f: c => !c.od && !c.romi && !c.izumrli },
+    { t: "Druga mesta", f: c => (c.od && c.od !== "Kriva Reka" && !c.romi) || c.drugoMesto },
+    { t: "Nepoznato", f: c => !c.od && !c.romi && !c.izumrli && !c.drugoMesto },
     { t: "Romski", f: c => c.romi },
     { t: "Izumrli", f: c => c.izumrli },
   ];
@@ -378,7 +378,7 @@
       ? `<div class="clan-empty">Nema roda sa tim prezimenom u zapisu iz 1977.</div>`
       : shown.map((c, i) => {
           const prez = c.prez.map(p => q && norm(p).includes(q) ? `<mark>${p}</mark>` : `<span>${p}</span>`).join("");
-          const from = c.od ? `Iz: <b>${c.od}</b>${c.kad ? " · " + c.kad : ""}` : c.izumrli ? "Izumrli rod" : c.romi ? "Romski rod" : "Nepoznatog porekla";
+          const from = c.od ? `Iz: <b>${c.od}</b>${c.kad ? " · " + c.kad : ""}` : c.drugoMesto ? "Doseljeni iz drugog mesta" : c.izumrli ? "Izumrli rod" : c.romi ? "Romski rod" : "Nepoznatog porekla";
           const hit = q && c.prez.some(p => norm(p).includes(q));
           return `<article class="clan${hit ? " hit" : ""}" style="animation-delay:${Math.min(i, 16) * 22}ms"><h4>${c.rod}</h4><p class="from">${from}</p>${prez ? `<div class="prez">${prez}</div>` : ""}${c.note ? `<p class="cnote">${c.note}</p>` : ""}</article>`;
         }).join("");
