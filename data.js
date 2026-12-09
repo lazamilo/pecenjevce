@@ -6,7 +6,7 @@ const CLANS = [
   { rod: "Savićovi", prez: ["Petrović", "Trajković", "Tošić", "Zdravković"], od: "Kriva Reka" },
   { rod: "Tolozanci", prez: ["Stefanović", "Spasić"], od: "Kriva Reka", kad: "kraj XVIII veka" },
   { rod: "Živkovci", prez: ["Živković"], od: "Kriva Reka" },
-  { rod: "Mečini", prez: ["Stamenković"], od: "Kriva Reka" },
+  { rod: "Mečini", prez: ["Stamenković", "Milošević"], od: "Kriva Reka" },
   { rod: "Đukavci", prez: ["Stanimirović", "Mihajlović", "Stanković"], od: "Kriva Reka" },
   { rod: "Kalivanci", prez: ["Cvetković", "Stefanović"], od: "Kriva Reka" },
   { rod: "Vitkovci", prez: [], od: "Vitkovac kod Knjaževca" },
