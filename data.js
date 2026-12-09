@@ -106,7 +106,7 @@ const SIGHTS = [
     imgs: ["skola"],
     desc: "Osmogodišnja škola, naslednica prve muške škole otvorene odmah po oslobođenju od Turaka, 1878. godine." },
   { tab: "Tomina kuća", title: "Kuća Tome Zdravkovića", chips: ["Toma Zdravković", "Obnova", "Akcija meštana", "Novi krov i trem"],
-    imgs: ["tomina-kuca-1", "tomina-kuca-2", "tomina-kuca-4", "tomina-kuca-3"],
+    imgs: ["tomina-kuca-1", "tomina-kuca-2", "tomina-kuca-3", "tomina-kuca-4"],
     desc: "Kuću Tome Zdravkovića meštani zajedno vraćaju u život: raščišćeno dvorište, nova krovna konstrukcija i obnovljen trem." },
   { tab: "Stanica", title: "Železnička stanica", chips: ["Magistralna pruga", "Niš – Leskovac – Vranje", "Putnička i robna"],
     imgs: ["stanica"],
