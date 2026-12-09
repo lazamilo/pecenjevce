@@ -23,7 +23,7 @@ const CLANS = [
   { rod: "Bučinci", prez: [], od: "Bučinac kod Prokuplja" },
   { rod: "Cvetanovi", prez: [], od: "Čekmin" },
   { rod: "Čekminci", prez: [], od: "Čekmin" },
-  { rod: "Tanini", prez: ["Cvetanović"], od: "Kaštavar", note: "Dopuna meštana — nije u zapisu iz 1977." },
+  { rod: "Tanini", prez: ["Cvetanović"], od: "Kaštavar" },
   { rod: "Vergečovi", prez: ["Jovanović"], od: "Nakrivanj", note: "Osnivač roda Dušan Vergeč usinjen je kod Mičete Jockinog." },
   { rod: "Dugejinci", prez: ["Živković", "Stanković", "Zdravković"], od: null, note: "Dugejinski soj — 1948. imao je 52 kuće i bio najveći rod u Pečenjevcu." },
   { rod: "Barbešlije", prez: [], od: null },
